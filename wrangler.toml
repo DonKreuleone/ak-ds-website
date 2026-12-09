@@ -1,0 +1,7 @@
+# Cloudflare Pages, Projekt ak-ds
+# Zweig "main" (Produktion, ak-ds.com): zeigt bis zum Livegang den Platzhalter.
+# Zweig "entwurf" hat eine eigene wrangler.toml mit pages_build_output_dir = "site".
+# Zum Livegang hier auf "site" umstellen.
+name = "ak-ds"
+pages_build_output_dir = "platzhalter"
+compatibility_date = "2026-12-01"
