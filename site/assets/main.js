@@ -110,8 +110,7 @@
         show("r-analysis", a.analyse);
         var ul = document.getElementById("r-steps");
         ul.textContent = "";
-        (a.loesung || []).forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
-        show("r-example", a.beispiel);
+        (a.potenzial || []).forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
         document.getElementById("r-body").hidden = false;
       } else {
         var p = document.createElement("p");
