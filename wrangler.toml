@@ -1,0 +1,10 @@
+# Cloudflare Pages, Projekt ak-ds
+# Zweig "entwurf": baut die neue Website aus site/ (Vorschau unter entwurf.ak-ds.pages.dev)
+# Zweig "main": soll bis zum Livegang weiter den Platzhalter zeigen (dort pages_build_output_dir = "platzhalter")
+name = "ak-ds"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+# Workers AI für die automatische Ersteinschätzung im Problem-Formular
+[ai]
+binding = "AI"

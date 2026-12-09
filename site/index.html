@@ -6,10 +6,11 @@
   <!-- Entwurf: vor dem Livegang entfernen -->
   <meta name="robots" content="noindex, nofollow">
   <title>AK Digital Solutions · André Kreuels, Wegberg</title>
-  <meta name="description" content="AK Digital Solutions aus Wegberg. Websites, digitale Abläufe und KI im Arbeitsalltag für kleine Unternehmen. Dazu entsteht die App Notuvox.">
+  <meta name="description" content="AK Digital Solutions aus Wegberg. Websites, automatisierte Abläufe und KI im Arbeitsalltag für kleine Unternehmen am Niederrhein.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/main.js" defer></script>
 </head>
 <body>
 
@@ -20,49 +21,62 @@
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
+      <a href="#beispiele">Beispiele</a>
       <a href="#ablauf">Ablauf</a>
-      <a href="#notuvox">Notuvox</a>
       <a href="#ueber-mich">Über mich</a>
     </nav>
-    <a class="btn small" href="#kontakt">Kontakt</a>
+    <a class="btn small" href="#kontakt">Problem schildern</a>
   </div>
 </header>
 
 <main id="top">
 
   <div class="wrap hero">
-    <span class="eyebrow">Digitale Lösungen aus Wegberg</span>
-    <h1>Digital einfacher arbeiten<span class="dot">.</span></h1>
-    <p class="lead">Ich helfe kleinen Unternehmen am Niederrhein mit Websites, klaren digitalen Abläufen und dem sinnvollen Einsatz von KI. Persönlich, verständlich und ohne Fachchinesisch.</p>
-    <div class="actions">
-      <a class="btn" href="#kontakt">Anfrage per E-Mail</a>
-      <a class="btn ghost" href="#leistungen">Leistungen ansehen</a>
+    <div class="hero-text">
+      <span class="eyebrow reveal">Digitale Lösungen aus Wegberg</span>
+      <h1 class="reveal">Digital einfacher arbeiten.</h1>
+      <p class="lead reveal">Ich helfe kleinen Unternehmen am Niederrhein mit Websites, automatisierten Abläufen und dem sinnvollen Einsatz von KI. Persönlich, verständlich und ohne Fachchinesisch.</p>
+      <div class="actions reveal">
+        <a class="btn" href="#kontakt">Problem schildern</a>
+        <a class="btn ghost" href="#beispiele">Beispiele ansehen</a>
+      </div>
+    </div>
+
+    <!-- Aus Durcheinander wird eine Treppe: zwölf Kacheln ordnen sich zum Logo-Motiv -->
+    <div class="order-anim" aria-hidden="true">
+      <div class="order-stage">
+        <span class="tile t1"></span><span class="tile t2"></span><span class="tile t3"></span>
+        <span class="tile t4"></span><span class="tile t5"></span><span class="tile t6"></span>
+        <span class="tile t7"></span><span class="tile t8"></span><span class="tile t9"></span>
+        <span class="tile t10 green"></span><span class="tile t11 violet"></span>
+      </div>
+      <p class="order-caption"><span class="cap-a">Zettel, Listen, Postfächer</span><span class="cap-b">Ein klarer Ablauf</span></p>
     </div>
   </div>
 
   <section id="leistungen">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Was ich für Sie tun kann</h2>
-        <p>Jedes Projekt beginnt mit Ihrem Alltag. Erst wenn klar ist, wo es hakt, geht es um Werkzeuge.</p>
+      <div class="section-head reveal">
+        <h2>Was ich für dich tun kann</h2>
+        <p>Jedes Projekt beginnt mit deinem Alltag. Erst wenn klar ist, wo es hakt, geht es um Werkzeuge.</p>
       </div>
       <div class="grid">
-        <article class="card">
+        <article class="card reveal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg>
           <h3>Websites</h3>
           <p>Konzept, Texte, Gestaltung und Umsetzung einer klaren Website. Oder ein Neuanfang für eine Seite, die in die Jahre gekommen ist.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>
-          <h3>Digitale Abläufe</h3>
-          <p>Formulare, Übersichten und kleine Kundenportale, die Zettelwirtschaft und verstreute Excel-Listen ablösen.</p>
+          <h3>Automatisierte Abläufe</h3>
+          <p>Anfragen, Rechnungen und Formulare laufen von selbst an die richtige Stelle. Schluss mit Abtippen und verstreuten Excel-Listen.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
           <h3>KI im Arbeitsalltag</h3>
           <p>Assistenten wie ChatGPT oder Claude dort einsetzen, wo sie wirklich Zeit sparen. Mit klaren Regeln für Datenschutz und Qualität.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>
           <h3>Konzepte und Präsentationen</h3>
           <p>Strategiepapiere, Entscheidungsvorlagen und Präsentationen, die ein Vorhaben verständlich auf den Punkt bringen.</p>
@@ -71,31 +85,79 @@
     </div>
   </section>
 
+  <section id="beispiele" class="flows">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>So sieht Automatisierung aus</h2>
+        <p>Drei typische Abläufe, die in vielen kleinen Betrieben noch von Hand laufen. Und so könnten sie von selbst laufen.</p>
+      </div>
+
+      <div class="flow-tabs reveal" role="tablist" aria-label="Beispiele für automatisierte Abläufe">
+        <button role="tab" aria-selected="true" aria-controls="flow-anfragen" id="tab-anfragen">Kundenanfragen</button>
+        <button role="tab" aria-selected="false" aria-controls="flow-rechnungen" id="tab-rechnungen" tabindex="-1">Rechnungen</button>
+        <button role="tab" aria-selected="false" aria-controls="flow-onboarding" id="tab-onboarding" tabindex="-1">Neue Mitarbeitende</button>
+      </div>
+
+      <div class="flow reveal" id="flow-anfragen" role="tabpanel" aria-labelledby="tab-anfragen">
+        <ol class="flow-steps">
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><strong>Anfrage kommt rein</strong><span>per Mail, Formular oder WhatsApp</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/></svg></span><strong>KI liest mit</strong><span>erkennt Anliegen, Dringlichkeit und Kunde</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></span><strong>Aufgabe angelegt</strong><span>im richtigen Kalender oder Kundensystem</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></span><strong>Antwort vorbereitet</strong><span>du prüfst kurz und schickst ab</span></li>
+        </ol>
+        <div class="flow-track" aria-hidden="true"><span class="packet"></span></div>
+        <p class="flow-gain"><strong>Vorher</strong> jede Mail einzeln lesen, abtippen, weiterleiten. <strong>Nachher</strong> nur noch prüfen und freigeben.</p>
+      </div>
+
+      <div class="flow reveal" id="flow-rechnungen" role="tabpanel" aria-labelledby="tab-rechnungen" hidden>
+        <ol class="flow-steps">
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg></span><strong>Rechnung trifft ein</strong><span>als PDF im Postfach oder als Foto</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/></svg></span><strong>Daten ausgelesen</strong><span>Betrag, Datum, Lieferant, Fälligkeit</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><strong>Sauber abgelegt</strong><span>benannt, sortiert, an die Buchhaltung</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M19 3l3 3"/></svg></span><strong>Erinnerung gesetzt</strong><span>bevor die Zahlungsfrist abläuft</span></li>
+        </ol>
+        <div class="flow-track" aria-hidden="true"><span class="packet"></span></div>
+        <p class="flow-gain"><strong>Vorher</strong> Belege suchen, Fristen verpassen. <strong>Nachher</strong> alles an seinem Platz, rechtzeitig bezahlt.</p>
+      </div>
+
+      <div class="flow reveal" id="flow-onboarding" role="tabpanel" aria-labelledby="tab-onboarding" hidden>
+        <ol class="flow-steps">
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><strong>Zusage erteilt</strong><span>ein kurzes Formular reicht</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg></span><strong>Checkliste startet</strong><span>Vertrag, Unterlagen, Arbeitsplatz</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><strong>Zugänge vorbereitet</strong><span>Mail, Programme, Schlüssel</span></li>
+          <li class="step"><span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><strong>Erster Tag läuft</strong><span>Begrüßung und Plan kommen automatisch</span></li>
+        </ol>
+        <div class="flow-track" aria-hidden="true"><span class="packet"></span></div>
+        <p class="flow-gain"><strong>Vorher</strong> an alles denken müssen. <strong>Nachher</strong> nichts geht mehr unter, auch nicht im Urlaub.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="ablauf">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>So arbeiten wir zusammen</h2>
         <p>Überschaubare Schritte, feste Absprachen und keine Überraschungen bei Umfang und Preis.</p>
       </div>
       <div class="grid">
-        <div class="card"><span class="num">1</span><h3>Kennenlernen</h3><p>In einem unverbindlichen Gespräch klären wir, was Sie brauchen und was nicht.</p></div>
-        <div class="card"><span class="num">2</span><h3>Angebot</h3><p>Sie erhalten ein Angebot mit klar beschriebenem Ergebnis, Umfang und Preis.</p></div>
-        <div class="card"><span class="num">3</span><h3>Umsetzung</h3><p>Ich arbeite in kurzen Schritten und zeige Ihnen regelmäßig Zwischenstände.</p></div>
-        <div class="card"><span class="num">4</span><h3>Übergabe</h3><p>Sie bekommen alles so übergeben, dass Sie selbst damit weiterarbeiten können.</p></div>
+        <div class="card reveal"><span class="num">1</span><h3>Problem schildern</h3><p>Du beschreibst kurz, wo es hakt. Über das Formular unten oder in einem Gespräch.</p></div>
+        <div class="card reveal"><span class="num">2</span><h3>Lösungsvorschlag</h3><p>Ich erarbeite einen Weg und ein Angebot mit klarem Ergebnis, Umfang und Preis.</p></div>
+        <div class="card reveal"><span class="num">3</span><h3>Umsetzung</h3><p>Ich arbeite in kurzen Schritten und zeige dir regelmäßig Zwischenstände.</p></div>
+        <div class="card reveal"><span class="num">4</span><h3>Übergabe</h3><p>Du bekommst alles so übergeben, dass du selbst damit weiterarbeiten kannst.</p></div>
       </div>
     </div>
   </section>
 
   <section id="notuvox" class="notuvox">
     <div class="wrap nv-grid">
-      <div>
+      <div class="reveal">
         <img class="nv-logo" src="assets/notuvox-logo.png" alt="Notuvox Logo" width="84" height="84">
         <span class="status">In Entwicklung</span>
         <h2>Notuvox.<br>Gute Gedanken. Gut aufgehoben.</h2>
-        <p>Notuvox ist meine eigene App für das iPhone. Sie nimmt gesprochene Gedanken und Gespräche auf und macht daraus Text und eine kurze Zusammenfassung. Die Auswertung läuft direkt auf dem Gerät, die Aufnahmen bleiben bei Ihnen.</p>
+        <p>Notuvox ist meine eigene App für das iPhone. Sie nimmt gesprochene Gedanken und Gespräche auf und macht daraus Text und eine kurze Zusammenfassung. Die Auswertung läuft direkt auf dem Gerät, die Aufnahmen bleiben bei dir.</p>
         <p class="nv-note">Notuvox ist noch nicht im App Store erhältlich. Versionen für Mac und Browser sind geplant.</p>
       </div>
-      <ul class="nv-list">
+      <ul class="nv-list reveal">
         <li><strong>Aufnehmen</strong><span>Sprachnotizen und Gespräche mit einem Fingertipp festhalten.</span></li>
         <li><strong>Verschriftlichen</strong><span>Deutsche Transkription direkt auf dem iPhone.</span></li>
         <li><strong>Zusammenfassen</strong><span>Kurzfassung, wichtige Punkte und Aufgaben mit Apple Intelligence.</span></li>
@@ -106,21 +168,68 @@
 
   <section id="ueber-mich">
     <div class="wrap about">
-      <h2>Über mich</h2>
-      <div>
+      <h2 class="reveal">Über mich</h2>
+      <div class="reveal">
         <p>Ich bin André Kreuels und lebe in Wegberg. Beruflich komme ich aus dem Personalwesen und kenne die Abläufe in Unternehmen aus der Praxis, also auch die Stellen, an denen im Alltag Zeit verloren geht.</p>
-        <p>Mit AK Digital Solutions verbinde ich diese Erfahrung mit digitalen Werkzeugen. Mein Anspruch ist, dass am Ende etwas steht, das Ihnen und Ihrem Team den Alltag wirklich leichter macht.</p>
+        <p>Mit AK Digital Solutions verbinde ich diese Erfahrung mit digitalen Werkzeugen. Mein Anspruch ist, dass am Ende etwas steht, das dir und deinem Team den Alltag wirklich leichter macht.</p>
       </div>
     </div>
   </section>
 
   <section id="kontakt" class="contact">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Lassen Sie uns sprechen</h2>
-        <p>Schreiben Sie mir kurz, worum es geht. Ich melde mich in der Regel innerhalb von zwei Werktagen.</p>
+    <div class="wrap contact-grid">
+      <div class="contact-intro reveal">
+        <h2>Wo hakt es bei dir?</h2>
+        <p>Beschreib in ein paar Sätzen, was dich gerade Zeit oder Nerven kostet. Ich sehe mir dein Problem genau an, erarbeite einen Lösungsvorschlag und melde mich damit innerhalb von zwei Werktagen bei dir.</p>
+        <ol class="contact-steps">
+          <li><span>1</span>Du schilderst dein Problem.</li>
+          <li><span>2</span>Du bekommst sofort eine erste Einschätzung und ein ähnliches Beispiel.</li>
+          <li><span>3</span>Ich melde mich mit einem konkreten Lösungsvorschlag.</li>
+        </ol>
+        <p class="contact-alt">Lieber direkt per Mail? <a href="mailto:kontakt@ak-ds.com">kontakt@ak-ds.com</a></p>
       </div>
-      <a class="mail" href="mailto:kontakt@ak-ds.com">kontakt@ak-ds.com</a>
+
+      <form class="problem-form reveal" id="problem-form" novalidate>
+        <label class="field">
+          <span class="label">Welches Problem soll ich für dich lösen?</span>
+          <textarea name="problem" id="f-problem" rows="6" maxlength="2000" required placeholder="Zum Beispiel: Wir bekommen jeden Tag 30 Anfragen per Mail und tippen alles von Hand in unsere Kundenliste ab."></textarea>
+          <span class="hint" id="problem-hint">Noch ein paar Worte, dann geht es weiter.</span>
+        </label>
+
+        <div class="contact-fields" id="contact-fields" hidden>
+          <p class="cf-intro">Danke! Damit ich mich mit einer Lösung bei dir melden kann, brauche ich noch deine Kontaktdaten.</p>
+          <div class="row">
+            <label class="field"><span class="label">Name</span><input name="name" id="f-name" autocomplete="name" required maxlength="100"></label>
+            <label class="field"><span class="label">E-Mail</span><input name="email" id="f-email" type="email" autocomplete="email" required maxlength="200"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span class="label">Telefon <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+            <label class="field"><span class="label">Firma <em>(optional)</em></span><input name="company" autocomplete="organization" maxlength="100"></label>
+          </div>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check">
+            <input type="checkbox" name="consent" id="f-consent" required>
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden und dass eine KI eine erste automatische Einschätzung erstellt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+          </label>
+          <button class="btn" type="submit" id="f-submit" disabled>Problem absenden</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <div class="result-head">
+          <span class="result-badge">Erste Einschätzung</span>
+          <h3>Danke, <span id="r-name"></span>. Deine Anfrage ist bei mir.</h3>
+          <p>Ich melde mich innerhalb von zwei Werktagen mit einem konkreten Lösungsvorschlag. Bis dahin hier schon mal eine erste Idee.</p>
+        </div>
+        <div class="result-loading" id="r-loading"><span class="dots"><i></i><i></i><i></i></span> Einschätzung wird erstellt …</div>
+        <div class="result-body" id="r-body" hidden>
+          <div class="r-block"><h4>Was ich herauslese</h4><p id="r-analysis"></p></div>
+          <div class="r-block"><h4>Möglicher Lösungsweg</h4><ul id="r-steps"></ul></div>
+          <div class="r-block r-example"><h4>Ähnliches Beispiel</h4><p id="r-example"></p></div>
+          <p class="r-note">Automatisch erstellt mit KI. Das ersetzt nicht meine persönliche Antwort, die bekommst du von mir.</p>
+        </div>
+      </div>
     </div>
   </section>
 
