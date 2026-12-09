@@ -1,0 +1,16 @@
+# AK Digital Solutions
+
+> Ein-Personen-Unternehmen von André Kreuels vom Niederrhein. Hilft kleinen Unternehmen mit Websites, automatisierten Abläufen und dem sinnvollen Einsatz von KI. Persönlich, verständlich und ohne Fachchinesisch.
+
+André Kreuels war mehr als 15 Jahre im Personalwesen tätig, zuletzt als Personalleiter eines internationalen Chemielogistik-Konzerns. Er kennt die Abläufe in Betrieben aus der Praxis.
+
+## Seiten
+
+- [Startseite](https://ak-ds.com/): Leistungen, Beispiele, Ablauf, Über mich und Formular für eine Anfrage
+- [Impressum](https://ak-ds.com/impressum): Anbieterangaben
+- [Datenschutz](https://ak-ds.com/datenschutz): Datenschutzerklärung
+
+## Kontakt
+
+- E-Mail: kontakt@ak-ds.com
+- Telefon: +49 171 7064188
