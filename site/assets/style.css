@@ -7,6 +7,8 @@
   --line: #e2dfe7;
   --accent: #5b33d6;
   --accent-soft: #ece6ff;
+  --green: #14c79a;
+  --green-soft: #dcf7ee;
   --nv-bg: #191027;
   --nv-card: #2f1e44;
   --nv-violet: #7339ec;
@@ -27,6 +29,7 @@
     --line: #2c2833;
     --accent: #a888ff;
     --accent-soft: #2a2140;
+    --green-soft: #12332b;
   }
 }
 
@@ -54,14 +57,9 @@ a:hover { text-decoration-thickness: 2px; }
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
-.brand-mark {
-  display: grid; place-items: center;
-  width: 34px; height: 34px; border-radius: 10px;
-  background: var(--ink); color: var(--bg);
-  font-size: 14px; font-weight: 750; letter-spacing: 0.02em;
-}
+.brand img { height: 46px; width: auto; }
 .nav { display: flex; gap: 22px; }
 .nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
 .nav a:hover { color: var(--ink); }
@@ -80,9 +78,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Einstieg */
 .hero { padding-top: 96px; padding-bottom: 72px; }
-.eyebrow { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
 .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 20px 0 20px; max-width: 14ch; }
 .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); max-width: 40em; margin: 0 0 32px; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--green); }
+.hero h1 .dot { color: var(--green); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Abschnitte */
@@ -98,7 +98,7 @@ section + section { border-top: 1px solid var(--line); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-.card .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+.card .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
 .icon { width: 28px; height: 28px; color: var(--accent); margin-bottom: 14px; }
 
 /* Notuvox */
