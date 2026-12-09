@@ -13,7 +13,7 @@
   --nv-card: #2f1e44;
   --nv-violet: #7339ec;
   --nv-lavender: #c8a6ff;
-  --nv-lime: #bbfa00;
+  --nv-lime: #14c79a; /* angeglichen an --green der Homepage */
   --nv-muted: #b7b0c2;
   --radius: 18px;
   --max: 1080px;
@@ -109,7 +109,7 @@ section + section { border-top: 1px solid var(--line); }
 .nv-logo { width: 84px; height: 84px; border-radius: 22px; margin-bottom: 22px; box-shadow: 0 10px 40px rgba(115, 57, 236, 0.45); }
 .notuvox h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px; }
 .notuvox p { color: var(--nv-muted); }
-.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--nv-lime); border: 1px solid rgba(187, 250, 0, 0.35); padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--nv-lime); border: 1px solid rgba(20, 199, 154, 0.4); padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nv-lime); }
 .nv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .nv-list li { background: var(--nv-card); border-radius: 14px; padding: 16px 18px; }
