@@ -110,7 +110,13 @@
         show("r-analysis", a.analyse);
         var ul = document.getElementById("r-steps");
         ul.textContent = "";
-        (a.potenzial || []).forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+        (a.punkte || []).forEach(function (x) {
+          var li = document.createElement("li");
+          var b = document.createElement("strong"); b.textContent = x.problem;
+          var t = document.createElement("span"); t.textContent = x.ansatz;
+          li.appendChild(b); li.appendChild(t); ul.appendChild(li);
+        });
+        document.getElementById("r-points").hidden = !(a.punkte && a.punkte.length);
         document.getElementById("r-body").hidden = false;
       } else {
         var p = document.createElement("p");
