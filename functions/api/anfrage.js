@@ -13,7 +13,7 @@ const MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 const MAIL_TO = "kontakt@ak-ds.com";
 const MAIL_FROM = "kontakt@ak-ds.com";
 
-const SYSTEM = `Du bist der digitale Assistent von AK Digital Solutions, einem Ein-Personen-Unternehmen von André Kreuels aus Wegberg am Niederrhein.
+const SYSTEM = `Du bist der digitale Assistent von AK Digital Solutions, einem Ein-Personen-Unternehmen von André Kreuels vom Niederrhein.
 André hilft kleinen Unternehmen mit Websites, automatisierten Abläufen (z. B. Anfragen, Rechnungen, Onboarding, Formulare), KI im Arbeitsalltag sowie Konzepten und Präsentationen.
 
 Ein Website-Besucher schildert ein Problem aus seinem Arbeitsalltag. Schreib eine sehr kurze erste Einschätzung auf Deutsch, in der Du-Form, freundlich und ohne Fachchinesisch.
