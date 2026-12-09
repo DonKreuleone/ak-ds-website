@@ -38,11 +38,19 @@ const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u0
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n]+/g, " ");
 
 export async function onRequestPost({ request, env }) {
+  // Missbrauchsschutz: höchstens LIMIT Versuche pro Besucher und Stunde
+  if (await overLimit(request)) {
+    return json({ ok: false, error: "Zu viele Anfragen in kurzer Zeit. Bitte versuch es in einer Stunde noch einmal" }, 429);
+  }
+
   let d;
   try { d = await request.json(); } catch { return json({ ok: false, error: "Ungültige Anfrage" }, 400); }
 
   // Honigtopf für Bots: ausgefüllt heißt Bot, wir tun so, als wäre alles gut
   if (d.website) return json({ ok: true, analysis: null });
+
+  // Typischer Link-Spam: mehr als drei Links im Text, still verwerfen
+  if ((String(d.problem || "").match(/https?:\/\/|www\./gi) || []).length > 3) return json({ ok: true, analysis: null });
 
   const problem = clean(d.problem, 2000);
   const name = oneLine(d.name, 100);
@@ -93,6 +101,30 @@ export async function onRequestPost({ request, env }) {
   }
 
   return json({ ok: true, analysis });
+}
+
+// ---------- Begrenzung pro Besucher ----------
+// Zählt Versuche je Stunde im Cloudflare-Cache des jeweiligen Rechenzentrums.
+// Gespeichert wird nur ein Hashwert aus IP-Adresse und Stunde, nie die IP selbst; er verfällt nach einer Stunde.
+const LIMIT = 8;
+
+async function overLimit(request) {
+  try {
+    const ip = request.headers.get("cf-connecting-ip") || "unbekannt";
+    const hour = new Date().toISOString().slice(0, 13);
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ak-ds|${ip}|${hour}`));
+    const id = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const key = new Request(`https://limit.ak-ds.com/anfrage/${id}`);
+    const cache = caches.default;
+    const hit = await cache.match(key);
+    const count = hit ? Number(await hit.text()) || 0 : 0;
+    if (count >= LIMIT) return true;
+    await cache.put(key, new Response(String(count + 1), { headers: { "Cache-Control": "max-age=3600" } }));
+    return false;
+  } catch (e) {
+    console.log("Limit-Fehler", e && e.message);
+    return false; // im Zweifel Anfrage zulassen
+  }
 }
 
 export const onRequest = () => json({ ok: false, error: "Nur POST erlaubt" }, 405);
