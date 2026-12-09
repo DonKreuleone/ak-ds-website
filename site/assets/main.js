@@ -77,6 +77,20 @@
   }
   form.addEventListener("input", update);
   form.addEventListener("change", update);
+  // KI-Assistenten im Browser (WebMCP) füllen Felder ohne Tippen aus
+  if (document.modelContext && document.modelContext.addEventListener) {
+    document.modelContext.addEventListener("toolactivated", function () { update(); });
+  }
+
+  // Herkunft der Anfrage (z. B. Google-Ads-Kampagne), nur aus der Adresse gelesen, nichts wird gespeichert
+  function herkunft() {
+    var q = new URLSearchParams(location.search), out = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "msclkid"].forEach(function (k) {
+      var v = q.get(k);
+      if (v) out[k] = v.slice(0, 200);
+    });
+    return out;
+  }
 
   var result = document.getElementById("result");
   function show(id, text) { document.getElementById(id).textContent = text || ""; }
@@ -91,6 +105,9 @@
 
     var data = Object.fromEntries(new FormData(form).entries());
     data.consent = consent.checked;
+    data.website = document.getElementById("f-hp").value;
+    data.herkunft = herkunft();
+    if (document.referrer && document.referrer.indexOf(location.origin) !== 0) data.herkunft.referrer = document.referrer.slice(0, 200);
 
     fetch("/api/anfrage", {
       method: "POST",

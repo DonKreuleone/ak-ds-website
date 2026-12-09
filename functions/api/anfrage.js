@@ -68,6 +68,9 @@ export async function onRequestPost({ request, env }) {
   const email = oneLine(d.email, 200);
   const phone = oneLine(d.phone, 50);
   const company = oneLine(d.company, 100);
+  const herkunft = d.herkunft && typeof d.herkunft === "object"
+    ? Object.entries(d.herkunft).slice(0, 10).map(([k, v]) => `${oneLine(k, 30)}: ${oneLine(v, 200)}`).join("\n")
+    : "";
 
   if (problem.length < 20) return json({ ok: false, error: "Bitte beschreib dein Problem etwas genauer" }, 400);
   if (name.length < 2) return json({ ok: false, error: "Bitte gib deinen Namen an" }, 400);
@@ -93,6 +96,9 @@ export async function onRequestPost({ request, env }) {
     "",
     "Problem:",
     problem,
+    "",
+    "Herkunft:",
+    herkunft || "direkt aufgerufen, ohne Kampagnen-Kennung",
     "",
     "----- KI-Einschätzung, so hat der Besucher sie gesehen -----",
     analysis

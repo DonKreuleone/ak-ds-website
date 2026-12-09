@@ -1,12 +1,30 @@
 # AK Digital Solutions
 
-> Ein-Personen-Unternehmen von André Kreuels vom Niederrhein. Hilft kleinen Unternehmen mit Websites, automatisierten Abläufen und dem sinnvollen Einsatz von KI. Persönlich, verständlich und ohne Fachchinesisch.
+> Ein-Personen-Unternehmen von André Kreuels aus Wegberg am Niederrhein (Nordrhein-Westfalen). Hilft kleinen Unternehmen, Betrieben und Selbstständigen mit Websites, automatisierten Abläufen und dem sinnvollen Einsatz von KI im Arbeitsalltag. Persönlich, verständlich und ohne Fachchinesisch.
 
-André Kreuels war mehr als 15 Jahre im Personalwesen tätig, zuletzt als Personalleiter eines internationalen Chemielogistik-Konzerns. Er kennt die Abläufe in Betrieben aus der Praxis.
+André Kreuels arbeitet seit mehr als 15 Jahren im Personalwesen, zuletzt als Personalleiter eines internationalen Chemielogistik-Konzerns mit Deutschlandzentrale in Düsseldorf. Er ist geprüfter Personalfachkaufmann (IHK) und Ausbilder (IHK). Er hat unter anderem ein digitales Personalsystem ausgewählt und eingeführt sowie Zeiterfassung und Berichtswesen neu aufgestellt. Er kennt die Abläufe in Betrieben aus der Praxis.
+
+## Leistungen
+
+- Websites: Konzept, Texte, Gestaltung und Umsetzung einer klaren Website, auch als Neuanfang für eine in die Jahre gekommene Seite
+- Automatisierte Abläufe: Kundenanfragen, Angebote, Rechnungen, Fristen, Dokumentenablage, Formulare und das Einarbeiten neuer Mitarbeitender laufen von selbst an die richtige Stelle
+- KI im Arbeitsalltag: KI-Assistenten dort einsetzen, wo sie wirklich Zeit sparen, mit klaren Regeln für Datenschutz und Qualität
+- Konzepte und Präsentationen: Strategiepapiere, Entscheidungsvorlagen und Präsentationen
+
+## Region
+
+Niederrhein, unter anderem Wegberg, Mönchengladbach, Erkelenz, Kreis Heinsberg, Kreis Viersen und Düsseldorf.
+
+## Ablauf
+
+1. Problem schildern, über das Formular auf der Website oder per E-Mail. Direkt nach dem Absenden gibt es eine kurze automatische Ersteinschätzung.
+2. Lösungsvorschlag mit klar abgestecktem Umfang und Preis, in der Regel innerhalb von zwei Werktagen.
+3. Umsetzung in kurzen Schritten mit regelmäßigen Zwischenständen.
+4. Übergabe, sodass der Kunde selbst weiterarbeiten kann.
 
 ## Seiten
 
-- [Startseite](https://ak-ds.com/): Leistungen, Beispiele, Ablauf, Über mich und Formular für eine Anfrage
+- [Startseite](https://ak-ds.com/): Leistungen, Beispiele für Automatisierung, Ablauf, Über mich, häufige Fragen und Anfrageformular
 - [Impressum](https://ak-ds.com/impressum): Anbieterangaben
 - [Datenschutz](https://ak-ds.com/datenschutz): Datenschutzerklärung
 
@@ -14,3 +32,4 @@ André Kreuels war mehr als 15 Jahre im Personalwesen tätig, zuletzt als Person
 
 - E-Mail: kontakt@ak-ds.com
 - Telefon: +49 171 7064188
+- Anfrageformular: https://ak-ds.com/#kontakt

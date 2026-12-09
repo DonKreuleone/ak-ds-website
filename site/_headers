@@ -13,5 +13,9 @@
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=86400
 
+# Dateien in /assets werden in den HTML-Seiten mit ?v=Datum eingebunden.
+# Bei jeder Änderung an CSS, JS oder Bildern das Datum in allen HTML-Seiten erhöhen.
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
