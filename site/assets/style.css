@@ -283,7 +283,7 @@ section + section { border-top: 1px solid var(--line); }
 .about-photo { margin: 0; }
 .about-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); aspect-ratio: 580 / 724; object-fit: cover; box-shadow: 0 24px 48px -28px rgba(23, 20, 29, 0.55); }
 .about-text h2 { margin-bottom: 16px; }
-.facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
 .facts strong { display: block; font-size: 18px; color: var(--accent); letter-spacing: -0.01em; }
 .facts span { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 4px; line-height: 1.4; }
