@@ -322,3 +322,9 @@ section + section { border-top: 1px solid var(--line); }
 .faq-item summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 6px; }
 .faq-item p { margin: 0 0 16px; color: var(--ink-soft); }
 .faq .lead { color: var(--ink-soft); margin: 0; }
+
+/* Sprachumschalter */
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.lang-switch { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .04em; padding: 6px 8px; border-radius: 8px; transition: color .2s ease, background-color .2s ease; }
+.lang-switch:hover, .lang-switch:focus-visible { color: var(--on-green); background: var(--green); }
+.legal-note { font-size: 14px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }

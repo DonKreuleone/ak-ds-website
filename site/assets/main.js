@@ -53,6 +53,26 @@
   var form = document.getElementById("problem-form");
   if (!form) return;
   var MIN = 20;
+  var EN = document.documentElement.lang === "en";
+  var T = EN ? {
+    good: "Well described. Now I just need your contact details.",
+    empty: "A few more words and you can continue.",
+    more: function (n) { return n + " more characters and you can continue."; },
+    sending: "Sending …",
+    failed: "Sending failed",
+    noAi: "The automatic assessment is not available right now. Your enquiry has still arrived.",
+    retry: "Please try again or email me directly at kontakt@ak-ds.com.",
+    send: "Send problem"
+  } : {
+    good: "Gut beschrieben. Jetzt fehlen nur noch deine Kontaktdaten.",
+    empty: "Noch ein paar Worte, dann geht es weiter.",
+    more: function (n) { return "Noch " + n + " Zeichen, dann geht es weiter."; },
+    sending: "Wird gesendet …",
+    failed: "Senden fehlgeschlagen",
+    noAi: "Die automatische Einschätzung ist gerade nicht verfügbar. Deine Anfrage ist trotzdem angekommen.",
+    retry: "Bitte versuch es noch einmal oder schreib mir direkt an kontakt@ak-ds.com.",
+    send: "Problem absenden"
+  };
   var problem = document.getElementById("f-problem");
   var hint = document.getElementById("problem-hint");
   var fields = document.getElementById("contact-fields");
@@ -67,10 +87,10 @@
     var len = problem.value.trim().length;
     if (len >= MIN) {
       if (fields.hidden) fields.hidden = false;
-      hint.textContent = "Gut beschrieben. Jetzt fehlen nur noch deine Kontaktdaten.";
+      hint.textContent = T.good;
       hint.classList.add("ok");
     } else {
-      hint.textContent = len === 0 ? "Noch ein paar Worte, dann geht es weiter." : "Noch " + (MIN - len) + " Zeichen, dann geht es weiter.";
+      hint.textContent = len === 0 ? T.empty : T.more(MIN - len);
       hint.classList.remove("ok");
     }
     submit.disabled = !(len >= MIN && name.value.trim().length > 1 && validEmail(email.value.trim()) && consent.checked);
@@ -101,12 +121,13 @@
     if (submit.disabled) return;
     err.hidden = true;
     submit.disabled = true;
-    submit.textContent = "Wird gesendet …";
+    submit.textContent = T.sending;
 
     var data = Object.fromEntries(new FormData(form).entries());
     data.consent = consent.checked;
     data.website = document.getElementById("f-hp").value;
     data.herkunft = herkunft();
+    data.lang = EN ? "en" : "de";
     if (document.referrer && document.referrer.indexOf(location.origin) !== 0) data.herkunft.referrer = document.referrer.slice(0, 200);
 
     fetch("/api/anfrage", {
@@ -116,7 +137,7 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
     }).then(function (res) {
-      if (!res.ok || !res.body.ok) throw new Error(res.body.error || "Senden fehlgeschlagen");
+      if (!res.ok || !res.body.ok) throw new Error(res.body.error || T.failed);
       form.classList.add("sent");
       result.hidden = false;
       show("r-name", data.name.trim().split(" ")[0]);
@@ -138,13 +159,13 @@
       } else {
         var p = document.createElement("p");
         p.className = "r-note";
-        p.textContent = "Die automatische Einschätzung ist gerade nicht verfügbar. Deine Anfrage ist trotzdem angekommen.";
+        p.textContent = T.noAi;
         result.appendChild(p);
       }
     }).catch(function (e2) {
-      err.textContent = (e2 && e2.message ? e2.message + ". " : "") + "Bitte versuch es noch einmal oder schreib mir direkt an kontakt@ak-ds.com.";
+      err.textContent = (e2 && e2.message ? e2.message + ". " : "") + T.retry;
       err.hidden = false;
-      submit.textContent = "Problem absenden";
+      submit.textContent = T.send;
       update();
     });
   });

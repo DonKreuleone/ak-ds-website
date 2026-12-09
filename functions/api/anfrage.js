@@ -42,6 +42,10 @@ Antworte ausschließlich mit JSON in genau dieser Form:
  ],
  "intern": "3 bis 5 Sätze nur für André, nicht für den Besucher. Konkrete Umsetzungsideen, Rückfragen für das Erstgespräch und worauf er achten sollte."}`;
 
+const SYSTEM_EN = `
+
+WICHTIG, Sprache: Der Besucher kommt von der englischen Seite. Schreib "analyse" und alle "punkte" auf Englisch, freundlich, einfach und ohne Fachjargon, Anrede "you". Alle Regeln oben gelten sinngemäß. Nur "intern" schreibst du weiterhin auf Deutsch, weil es für André ist.`;
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
@@ -49,13 +53,17 @@ const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u0
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n]+/g, " ");
 
 export async function onRequestPost({ request, env }) {
+  // Sprache der Seite, von der die Anfrage kommt (Fehlermeldungen und KI-Antwort)
+  let isEn = (request.headers.get("referer") || "").includes("/en/");
+  const t = (de, en) => (isEn ? en : de);
   // Missbrauchsschutz: höchstens LIMIT Versuche pro Besucher und Stunde
   if (await overLimit(request)) {
-    return json({ ok: false, error: "Zu viele Anfragen in kurzer Zeit. Bitte versuch es in einer Stunde noch einmal" }, 429);
+    return json({ ok: false, error: t("Zu viele Anfragen in kurzer Zeit. Bitte versuch es in einer Stunde noch einmal", "Too many requests in a short time. Please try again in an hour") }, 429);
   }
 
   let d;
-  try { d = await request.json(); } catch { return json({ ok: false, error: "Ungültige Anfrage" }, 400); }
+  try { d = await request.json(); } catch { return json({ ok: false, error: t("Ungültige Anfrage", "Invalid request") }, 400); }
+  if (d && d.lang === "en") isEn = true;
 
   // Honigtopf für Bots: ausgefüllt heißt Bot, wir tun so, als wäre alles gut
   if (d.website) return json({ ok: true, analysis: null });
@@ -72,22 +80,22 @@ export async function onRequestPost({ request, env }) {
     ? Object.entries(d.herkunft).slice(0, 10).map(([k, v]) => `${oneLine(k, 30)}: ${oneLine(v, 200)}`).join("\n")
     : "";
 
-  if (problem.length < 20) return json({ ok: false, error: "Bitte beschreib dein Problem etwas genauer" }, 400);
-  if (name.length < 2) return json({ ok: false, error: "Bitte gib deinen Namen an" }, 400);
-  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) return json({ ok: false, error: "Bitte prüf deine E-Mail-Adresse" }, 400);
-  if (d.consent !== true) return json({ ok: false, error: "Bitte stimm der Verarbeitung zu" }, 400);
+  if (problem.length < 20) return json({ ok: false, error: t("Bitte beschreib dein Problem etwas genauer", "Please describe your problem in a little more detail") }, 400);
+  if (name.length < 2) return json({ ok: false, error: t("Bitte gib deinen Namen an", "Please enter your name") }, 400);
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) return json({ ok: false, error: t("Bitte prüf deine E-Mail-Adresse", "Please check your email address") }, 400);
+  if (d.consent !== true) return json({ ok: false, error: t("Bitte stimm der Verarbeitung zu", "Please agree to the processing") }, 400);
 
   // 1. KI-Einschätzung (darf scheitern, die Anfrage geht trotzdem raus)
   let analysis = null;
   try {
-    analysis = await analyse(env, problem);
+    analysis = await analyse(env, problem, isEn);
   } catch (e) {
     console.log("KI-Fehler", e && e.message);
   }
 
   // 2. Mail an André (muss klappen, sonst Fehler an den Besucher)
   const text = [
-    "Neue Anfrage über ak-ds.com",
+    isEn ? "Neue Anfrage über ak-ds.com (englische Seite, bitte auf Englisch antworten)" : "Neue Anfrage über ak-ds.com",
     "",
     `Name:    ${name}`,
     `E-Mail:  ${email}`,
@@ -117,7 +125,7 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (e) {
     console.log("Mail-Fehler", e && e.message);
-    return json({ ok: false, error: "Deine Anfrage konnte gerade nicht zugestellt werden" }, 502);
+    return json({ ok: false, error: t("Deine Anfrage konnte gerade nicht zugestellt werden", "Your enquiry could not be delivered right now") }, 502);
   }
 
   // Die interne Notiz geht nur per Mail an André, nie an den Browser
@@ -151,11 +159,11 @@ async function overLimit(request) {
 
 export const onRequest = () => json({ ok: false, error: "Nur POST erlaubt" }, 405);
 
-async function analyse(env, problem) {
+async function analyse(env, problem, isEn) {
   if (!env.AI) throw new Error("AI-Binding fehlt");
   const out = await env.AI.run(MODEL, {
     messages: [
-      { role: "system", content: SYSTEM },
+      { role: "system", content: isEn ? SYSTEM + SYSTEM_EN : SYSTEM },
       { role: "user", content: `Problem des Besuchers:\n"""\n${problem}\n"""` },
     ],
     max_tokens: 600,

@@ -28,6 +28,11 @@ Niederrhein, unter anderem Wegberg, Mönchengladbach, Erkelenz, Kreis Heinsberg,
 - [Impressum](https://ak-ds.com/impressum): Anbieterangaben
 - [Datenschutz](https://ak-ds.com/datenschutz): Datenschutzerklärung
 
+## Englische Fassung
+
+- [Home (English)](https://ak-ds.com/en/): Services, examples, process, about, FAQ and enquiry form in English
+- [Legal notice](https://ak-ds.com/en/legal-notice) und [Privacy policy](https://ak-ds.com/en/privacy)
+
 ## Kontakt
 
 - E-Mail: kontakt@ak-ds.com
